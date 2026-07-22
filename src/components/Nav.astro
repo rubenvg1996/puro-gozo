@@ -1,0 +1,213 @@
+---
+const enlaces = [
+  { href: '#inicio', texto: 'Inicio' },
+  { href: '#nosotros', texto: 'Quiénes somos' },
+  { href: '#que-hacemos', texto: 'Qué hacemos' },
+  { href: '#contacto', texto: 'Contacto' },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="contenedor nav__inner">
+    <a class="nav__marca" href="#inicio" aria-label="Puro Gozo — inicio">
+      Puro Gozo
+    </a>
+
+    <nav class="nav__enlaces" aria-label="Navegación principal">
+      {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+      <a href="#goza" class="btn nav__cta">Goza con nosotros</a>
+    </nav>
+
+    <button
+      class="nav__burger"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      data-burger
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Menú móvil -->
+  <div class="nav__movil" data-menu-movil hidden>
+    {enlaces.map((e) => <a href={e.href} data-cerrar>{e.texto}</a>)}
+    <a href="#goza" class="btn" data-cerrar>Goza con nosotros</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    transition: background-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+  }
+
+  .nav__marca {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--crema);
+    transition: color 0.4s var(--ease);
+    white-space: nowrap;
+  }
+
+  .nav__enlaces {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav__enlaces > a:not(.btn) {
+    font-weight: 500;
+    font-size: 0.98rem;
+    color: var(--crema);
+    position: relative;
+    transition: color 0.3s var(--ease);
+  }
+
+  .nav__enlaces > a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .nav__enlaces > a:not(.btn):hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav__cta {
+    padding: 0.7rem 1.35rem;
+    font-size: 0.95rem;
+  }
+
+  /* Estado "scrolled": fondo crema */
+  .nav.is-scrolled {
+    background: rgba(247, 243, 238, 0.88);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--sombra-sutil);
+  }
+
+  .nav.is-scrolled .nav__marca,
+  .nav.is-scrolled .nav__enlaces > a:not(.btn) {
+    color: var(--cafe);
+  }
+
+  .nav.is-scrolled .nav__burger span {
+    background: var(--cafe);
+  }
+
+  /* Hamburguesa */
+  .nav__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav__burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--crema);
+    border-radius: 2px;
+    transition: transform 0.35s var(--ease), opacity 0.25s var(--ease),
+      background-color 0.4s var(--ease);
+  }
+
+  .nav.is-open .nav__burger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav.is-open .nav__burger span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav.is-open .nav__burger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav__movil {
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1.5rem 2.5rem;
+    background: rgba(247, 243, 238, 0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--sombra);
+  }
+
+  /* El atributo hidden debe ganar al display:flex */
+  .nav__movil:not([hidden]) {
+    display: flex;
+  }
+
+  .nav__movil a:not(.btn) {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--cafe);
+  }
+
+  .nav__movil .btn {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .nav__enlaces {
+      display: none;
+    }
+    .nav__burger {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const menu = document.querySelector<HTMLElement>('[data-menu-movil]');
+
+  // Fondo sólido al hacer scroll
+  const onScroll = () => {
+    if (!nav) return;
+    nav.classList.toggle('is-scrolled', window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Menú móvil
+  const toggleMenu = (abrir?: boolean) => {
+    if (!nav || !burger || !menu) return;
+    const nuevo = abrir ?? !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', nuevo);
+    burger.setAttribute('aria-expanded', String(nuevo));
+    menu.hidden = !nuevo;
+  };
+
+  burger?.addEventListener('click', () => toggleMenu());
+  menu
+    ?.querySelectorAll('[data-cerrar]')
+    .forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+</script>

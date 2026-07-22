@@ -1,0 +1,98 @@
+---
+const contactos = [
+  { etiqueta: 'Teléfono', valor: '626 63 64 71', href: 'tel:+34626636471' },
+  { etiqueta: 'Instagram', valor: '@purogozoeventos', href: 'https://instagram.com/purogozoeventos' },
+  { etiqueta: 'Dónde', valor: 'Murcia · allí donde nos necesitéis', href: null },
+];
+---
+
+<section id="contacto" class="seccion contacto">
+  <div class="contenedor contacto__inner">
+    <div class="contacto__texto">
+      <p class="eyebrow eyebrow--claro reveal">Contacto</p>
+      <h2 class="reveal" style="--reveal-delay: 80ms">
+        Contadnos qué estáis tramando. Nosotros ponemos el resto.
+      </h2>
+    </div>
+
+    <ul class="contacto__lista">
+      {
+        contactos.map((c, i) => (
+          <li class="reveal" style={`--reveal-delay: ${i * 100}ms`}>
+            <span class="contacto__etiqueta">{c.etiqueta}</span>
+            {c.href ? (
+              <a class="contacto__valor" href={c.href}>
+                {c.valor}
+              </a>
+            ) : (
+              <span class="contacto__valor">{c.valor}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacto {
+    background: var(--verde-oliva);
+    color: var(--crema);
+  }
+
+  .contacto__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .contacto__texto h2 {
+    margin-top: 1.25rem;
+    max-width: 14ch;
+  }
+
+  .eyebrow--claro {
+    color: var(--melocoton);
+  }
+
+  .contacto__lista {
+    list-style: none;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .contacto__lista li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(247, 243, 238, 0.22);
+  }
+  .contacto__lista li:last-child {
+    border-bottom: none;
+  }
+
+  .contacto__etiqueta {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247, 243, 238, 0.6);
+  }
+
+  .contacto__valor {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
+    transition: color 0.3s var(--ease);
+  }
+  a.contacto__valor:hover {
+    color: var(--melocoton);
+  }
+
+  @media (max-width: 860px) {
+    .contacto__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

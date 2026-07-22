@@ -1,0 +1,91 @@
+---
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor pie__inner">
+    <div class="pie__marca">
+      <span class="pie__logo">Puro Gozo</span>
+      <p>Eventos de coctelería &amp; experiencias.</p>
+    </div>
+
+    <nav class="pie__enlaces" aria-label="Pie de página">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#goza">Goza con nosotros</a>
+    </nav>
+
+    <div class="pie__contacto">
+      <a href="tel:+34626636471">626 63 64 71</a>
+      <a href="https://instagram.com/purogozoeventos">@purogozoeventos</a>
+      <span>Murcia</span>
+    </div>
+  </div>
+
+  <div class="contenedor pie__base">
+    <p>© {anio} Puro Gozo. Los buenos momentos son para gozarlos.</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--cafe);
+    color: var(--crema);
+    padding-block: clamp(3rem, 7vw, 4.5rem) 2rem;
+  }
+
+  .pie__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(247, 243, 238, 0.15);
+  }
+
+  .pie__logo {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--melocoton);
+  }
+  .pie__marca p {
+    margin-top: 0.75rem;
+    color: rgba(247, 243, 238, 0.7);
+  }
+
+  .pie__enlaces,
+  .pie__contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pie__enlaces a,
+  .pie__contacto a,
+  .pie__contacto span {
+    color: rgba(247, 243, 238, 0.8);
+    transition: color 0.3s var(--ease);
+    width: fit-content;
+  }
+  .pie__enlaces a:hover,
+  .pie__contacto a:hover {
+    color: var(--melocoton);
+  }
+
+  .pie__base {
+    padding-top: 2rem;
+    font-size: 0.85rem;
+    color: rgba(247, 243, 238, 0.5);
+  }
+
+  @media (max-width: 720px) {
+    .pie__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

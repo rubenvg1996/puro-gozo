@@ -1,0 +1,216 @@
+/* ============================================================
+   PURO GOZO — estilos globales
+   Tokens de marca extraídos del brandbook.
+   ============================================================ */
+
+:root {
+  /* Paleta corporativa */
+  --terracota: #b3543a;
+  --terracota-oscuro: #9a4632;
+  --mostaza: #d89a49;
+  --crema: #f7f3ee;
+  --crema-hueso: #efe8df;
+  --burdeos: #602714;
+  --verde-oliva: #4b5847;
+  --melocoton: #ecbb87;
+  --cafe: #281d16;
+
+  /* Roles semánticos */
+  --bg: var(--crema);
+  --texto: var(--cafe);
+  --texto-suave: #6b5a4d;
+  --acento: var(--terracota);
+
+  /* Tipografía */
+  --fuente-titulo: 'Sora', system-ui, sans-serif;
+  --fuente-texto: 'DM Sans', system-ui, sans-serif;
+
+  /* Ritmo / medidas */
+  --ancho-max: 1200px;
+  --ancho-texto: 62ch;
+  --radio: 18px;
+  --radio-lg: 32px;
+  --seccion-y: clamp(5rem, 12vw, 9rem);
+
+  /* Sombras cálidas */
+  --sombra: 0 24px 60px -30px rgba(40, 29, 22, 0.45);
+  --sombra-sutil: 0 10px 30px -18px rgba(40, 29, 22, 0.35);
+
+  /* Transición base */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset suave ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background-color: var(--bg);
+  color: var(--texto);
+  line-height: 1.65;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Tipografía ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 1.2rem + 3.5vw, 3.75rem);
+}
+
+h3 {
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem);
+}
+
+p {
+  max-width: var(--ancho-texto);
+  text-wrap: pretty;
+}
+
+/* ---------- Utilidades de composición ---------- */
+.contenedor {
+  width: min(100% - 2.5rem, var(--ancho-max));
+  margin-inline: auto;
+}
+
+.seccion {
+  padding-block: var(--seccion-y);
+}
+
+.eyebrow {
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracota);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  --btn-bg: var(--terracota);
+  --btn-fg: var(--crema);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 1.05rem 1.9rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+    background-color 0.3s var(--ease);
+  box-shadow: var(--sombra-sutil);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra);
+  background: var(--terracota-oscuro);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+.btn--fantasma {
+  --btn-bg: transparent;
+  --btn-fg: var(--cafe);
+  box-shadow: inset 0 0 0 2px rgba(40, 29, 22, 0.22);
+}
+
+.btn--fantasma:hover {
+  --btn-bg: rgba(179, 84, 58, 0.08);
+  --btn-fg: var(--terracota);
+  box-shadow: inset 0 0 0 2px var(--terracota);
+}
+
+/* ---------- Animaciones de scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Selección de texto */
+::selection {
+  background: var(--mostaza);
+  color: var(--cafe);
+}

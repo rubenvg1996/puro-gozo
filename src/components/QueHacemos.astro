@@ -1,0 +1,323 @@
+---
+// Tipos de evento (del dossier). Cada uno tiene un hueco reservado para foto real.
+const servicios = [
+  {
+    titulo: 'Eventos & empresa',
+    texto: 'Rompe la monotonía de los eventos corporativos con una experiencia a la altura de tu marca.',
+    tono: 'terracota',
+  },
+  {
+    titulo: 'Bodas & celebraciones',
+    texto: 'El brindis más importante de vuestra vida merece una barra de coctelería especial.',
+    tono: 'oliva',
+  },
+  {
+    titulo: 'Cumpleaños & fiestas',
+    texto: 'Ponemos sabor, buen rollo y dinamismo. Vosotros ponéis a los disfrutones.',
+    tono: 'mostaza',
+  },
+];
+
+// Planes (del dossier). El del medio va destacado.
+const planes = [
+  {
+    nombre: 'Gozo Esencial',
+    resumen: 'La mezcla perfecta para un servicio impecable.',
+    incluye: [
+      'Estructura de barra exclusiva',
+      '2 cócteles a elegir',
+      'Servicio completo de hielo',
+      '1 bartender profesional',
+      'Hasta 2 horas de servicio',
+    ],
+    destacado: false,
+  },
+  {
+    nombre: 'Gozo Pleno',
+    resumen: 'El favorito de la casa. Más variedad y más barra.',
+    incluye: [
+      'Estructura de barra exclusiva',
+      'Hasta 4 cócteles a elegir',
+      'Hielo y garnish fresco',
+      '1 bartender profesional',
+      'Personalización básica de carta',
+      'Hasta 3 horas de servicio',
+    ],
+    destacado: true,
+  },
+  {
+    nombre: 'Gozo Máximo',
+    resumen: 'Máxima variedad, cócteles de autor y doble equipo.',
+    incluye: [
+      'Estructura de barra premium',
+      'Hasta 5 cócteles de autor',
+      'Hielo y garnish',
+      '2 bartenders profesionales',
+      'Personalización premium de carta',
+      'Hasta 4 horas de servicio',
+    ],
+    destacado: false,
+  },
+];
+---
+
+<section id="que-hacemos" class="seccion que-hacemos">
+  <div class="contenedor cabecera">
+    <p class="eyebrow reveal">Qué hacemos</p>
+    <h2 class="reveal" style="--reveal-delay: 80ms">
+      Cualquier excusa es buena para gozar.
+    </h2>
+    <p class="cabecera__intro reveal" style="--reveal-delay: 160ms">
+      Cada evento tiene su propio ritmo y su propia receta. Nos adaptamos a la
+      personalidad de vuestra celebración para que el momento sea perfecto.
+    </p>
+  </div>
+
+  <div class="contenedor servicios">
+    {
+      servicios.map((s, i) => (
+        <article class={`servicio servicio--${s.tono} reveal`} style={`--reveal-delay: ${i * 110}ms`}>
+          {/* Hueco para foto real: sustituir el <div> por <img src="/assets/..."> */}
+          <div class="servicio__foto" aria-hidden="true">
+            <span>Foto próximamente</span>
+          </div>
+          <div class="servicio__cuerpo">
+            <h3>{s.titulo}</h3>
+            <p>{s.texto}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="contenedor planes-bloque">
+    <div class="planes-bloque__intro reveal">
+      <h3>Tú eliges el plan</h3>
+      <p>¿Queréis personalizar un pack? Se hace. Nos adaptamos a vosotros.</p>
+    </div>
+
+    <div class="planes">
+      {
+        planes.map((p, i) => (
+          <article
+            class={`plan reveal ${p.destacado ? 'plan--destacado' : ''}`}
+            style={`--reveal-delay: ${i * 110}ms`}
+          >
+            {p.destacado && <span class="plan__badge">El favorito</span>}
+            <h4 class="plan__nombre">{p.nombre}</h4>
+            <p class="plan__resumen">{p.resumen}</p>
+            <ul class="plan__lista">
+              {p.incluye.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a href="#goza" class={`btn ${p.destacado ? '' : 'btn--fantasma'} plan__cta`}>
+              Lo quiero
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="planes__nota reveal">
+      Horas adicionales desde 100&nbsp;€/h · Bartender adicional 100&nbsp;€ ·
+      Desplazamiento gratuito hasta 30&nbsp;km.
+    </p>
+  </div>
+</section>
+
+<style>
+  .que-hacemos {
+    background: var(--crema-hueso);
+  }
+
+  .cabecera {
+    max-width: 720px;
+  }
+  .cabecera h2 {
+    margin-top: 1.25rem;
+  }
+  .cabecera__intro {
+    margin-top: 1.5rem;
+    color: var(--texto-suave);
+    font-size: 1.15rem;
+  }
+
+  /* --- Tarjetas de servicio --- */
+  .servicios {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .servicio {
+    background: var(--crema);
+    border-radius: var(--radio-lg);
+    overflow: hidden;
+    box-shadow: var(--sombra-sutil);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .servicio:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra);
+  }
+
+  .servicio__foto {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    color: rgba(247, 243, 238, 0.75);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .servicio--terracota .servicio__foto {
+    background: linear-gradient(150deg, #c05f43, #8f4230);
+  }
+  .servicio--oliva .servicio__foto {
+    background: linear-gradient(150deg, #5c6a56, var(--verde-oliva));
+  }
+  .servicio--mostaza .servicio__foto {
+    background: linear-gradient(150deg, var(--mostaza), #b97f34);
+  }
+
+  .servicio__cuerpo {
+    padding: 1.75rem;
+  }
+  .servicio__cuerpo h3 {
+    font-size: 1.4rem;
+  }
+  .servicio__cuerpo p {
+    margin-top: 0.7rem;
+    color: var(--texto-suave);
+    font-size: 0.98rem;
+  }
+
+  /* --- Planes --- */
+  .planes-bloque {
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+  .planes-bloque__intro {
+    text-align: center;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+  .planes-bloque__intro h3 {
+    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  }
+  .planes-bloque__intro p {
+    margin: 0.75rem auto 0;
+    color: var(--texto-suave);
+  }
+
+  .planes {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--crema);
+    border: 2px solid rgba(179, 84, 58, 0.18);
+    border-radius: var(--radio-lg);
+    padding: 2.25rem 1.9rem;
+  }
+  .plan--destacado {
+    background: var(--burdeos);
+    color: var(--crema);
+    border-color: var(--burdeos);
+    transform: translateY(-12px);
+    box-shadow: var(--sombra);
+  }
+
+  .plan__badge {
+    position: absolute;
+    top: -0.85rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--mostaza);
+    color: var(--cafe);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+  }
+
+  .plan__nombre {
+    font-size: 1.5rem;
+  }
+  .plan__resumen {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--texto-suave);
+  }
+  .plan--destacado .plan__resumen {
+    color: rgba(247, 243, 238, 0.8);
+  }
+
+  .plan__lista {
+    list-style: none;
+    margin: 1.75rem 0;
+    display: grid;
+    gap: 0.75rem;
+    flex: 1;
+  }
+  .plan__lista li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-size: 0.96rem;
+  }
+  .plan__lista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--terracota);
+  }
+  .plan--destacado .plan__lista li::before {
+    background: var(--mostaza);
+  }
+
+  .plan__cta {
+    width: 100%;
+  }
+  .plan--destacado .plan__cta {
+    --btn-bg: var(--mostaza);
+    --btn-fg: var(--cafe);
+  }
+
+  .planes__nota {
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    max-width: none;
+  }
+
+  @media (max-width: 860px) {
+    .servicios {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+    .planes {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+    .plan--destacado {
+      transform: none;
+    }
+  }
+</style>

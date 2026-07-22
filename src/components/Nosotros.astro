@@ -1,0 +1,137 @@
+---
+const valores = [
+  { titulo: 'Conexión', texto: 'Creamos la atmósfera ideal para que las personas conecten.' },
+  { titulo: 'Detalle', texto: 'Cuidamos cada cosa, desde la botánica hasta la puesta en escena.' },
+  { titulo: 'Hospitalidad', texto: 'Técnica excelente y trato cercano para que todos se sientan cuidados.' },
+  { titulo: 'Tranquilidad', texto: 'Nos ocupamos de la logística para que vosotros solo disfrutéis.' },
+];
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<section id="nosotros" class="seccion nosotros">
+  <div class="contenedor nosotros__grid">
+    <div class="nosotros__texto">
+      <p class="eyebrow reveal">Quiénes somos</p>
+      <h2 class="reveal" style="--reveal-delay: 80ms">
+        Detrás de la barra hay personas que se implican de verdad.
+      </h2>
+      <p class="reveal" style="--reveal-delay: 160ms">
+        Puro Gozo nace en Murcia. Hacemos unos cócteles brutales, sí, pero no nos
+        quedamos ahí: creamos una experiencia única y personalizada allí donde
+        nos necesitéis.
+      </p>
+      <p class="reveal" style="--reveal-delay: 220ms">
+        Tanto si sois una empresa que busca dinamizar un evento con total
+        tranquilidad, como si celebráis el día más importante de vuestra vida,
+        somos justo lo que estáis buscando.
+      </p>
+    </div>
+
+    <figure class="nosotros__marca reveal" style="--reveal-delay: 120ms">
+      <img
+        src={`${base}assets/logo-purogozo.jpg`}
+        alt="Logotipo de Puro Gozo"
+        width="520"
+        height="520"
+        loading="lazy"
+      />
+      <figcaption>Los buenos momentos son para gozarlos.</figcaption>
+    </figure>
+  </div>
+
+  <div class="contenedor valores">
+    {
+      valores.map((v, i) => (
+        <article class="valor reveal" style={`--reveal-delay: ${i * 90}ms`}>
+          <h3>{v.titulo}</h3>
+          <p>{v.texto}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .nosotros {
+    background: var(--crema);
+  }
+
+  .nosotros__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .nosotros__texto h2 {
+    margin-top: 1.25rem;
+    max-width: 16ch;
+  }
+
+  .nosotros__texto p {
+    margin-top: 1.5rem;
+    color: var(--texto-suave);
+  }
+
+  .nosotros__marca {
+    margin: 0;
+  }
+
+  .nosotros__marca img {
+    width: 100%;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra);
+  }
+
+  .nosotros__marca figcaption {
+    margin-top: 1rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+  }
+
+  .valores {
+    margin-top: clamp(3rem, 7vw, 6rem);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .valor {
+    padding-top: 1.5rem;
+    border-top: 2px solid rgba(179, 84, 58, 0.25);
+  }
+
+  .valor h3 {
+    font-size: 1.25rem;
+    color: var(--terracota);
+  }
+
+  .valor p {
+    margin-top: 0.6rem;
+    font-size: 0.98rem;
+    color: var(--texto-suave);
+  }
+
+  @media (max-width: 860px) {
+    .nosotros__grid {
+      grid-template-columns: 1fr;
+    }
+    .nosotros__marca {
+      order: -1;
+      max-width: 380px;
+      margin-inline: auto;
+    }
+    .valores {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 460px) {
+    .valores {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
